@@ -18,6 +18,7 @@ Requires Go 1.20+ on Windows. No CGO, no external runtime.
 ```powershell
 go build -o clearboot.exe ./cmd/clearboot/
 ```
+<img width="1164" height="764" alt="image" src="https://github.com/user-attachments/assets/a9e7f8e1-1254-4146-9d93-4ef78f77f590" />
 
 ## Usage
 
