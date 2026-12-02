@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>ClearBoot 拨云</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">拨云</span>
+          <div>
+            <h1>ClearBoot</h1>
+            <p>控制开机入口，不让后台偷跑</p>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="switch compact">
+          <input type="checkbox" id="includeTasks" checked>
+          <span>计划任务</span>
+        </label>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.7 10.7l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+          <input id="search" type="search" placeholder="搜索名称、路径或来源" autocomplete="off">
+        </div>
+        <button id="refresh" class="primary">
+          <span class="button-label">重新扫描</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <article class="metric">
+        <span>启动项</span>
+        <strong id="total">0</strong>
+      </article>
+      <article class="metric ok">
+        <span>已启用</span>
+        <strong id="enabled">0</strong>
+      </article>
+      <article class="metric muted">
+        <span>已禁用</span>
+        <strong id="disabled">0</strong>
+      </article>
+      <article class="metric">
+        <span>权限</span>
+        <strong id="admin">检测中</strong>
+      </article>
+    </section>
+
+    <main class="content">
+      <aside class="filters">
+        <button class="filter active" data-filter="all">全部</button>
+        <button class="filter" data-filter="HKCU">当前用户注册表</button>
+        <button class="filter" data-filter="HKLM">系统注册表</button>
+        <button class="filter" data-filter="StartupFolder">启动文件夹</button>
+        <button class="filter" data-filter="TaskScheduler">计划任务</button>
+        <button class="filter" data-filter="disabled">仅已禁用</button>
+      </aside>
+
+      <section class="list-panel">
+        <div id="status" class="status">正在扫描系统…</div>
+        <div id="items" class="items"></div>
+        <div id="empty" class="empty hidden">没有匹配的启动项。</div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span id="countText">0 个项目</span>
+      <span>ClearBoot 只移动或关闭入口，不删除任何文件</span>
+    </footer>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

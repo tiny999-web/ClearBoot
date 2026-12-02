@@ -1,0 +1,6 @@
+*.exe
+*.syso
+
+build/bin/
+
+frontend/src/wailsjs/

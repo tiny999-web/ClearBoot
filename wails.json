@@ -1,0 +1,17 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "ClearBoot",
+  "outputfilename": "ClearBoot.exe",
+  "assetdir": "frontend/dist",
+  "wailsjsdir": "frontend/src",
+  "frontend:install": "",
+  "frontend:build": "",
+  "author": {
+    "name": "ClearBoot"
+  },
+  "info": {
+    "productName": "ClearBoot",
+    "productVersion": "1.0.0",
+    "comments": "Windows startup manager"
+  }
+}
